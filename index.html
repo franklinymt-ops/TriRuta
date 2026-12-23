@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14063a"><meta name="description" content="Ganancias y gastos de Uber, DiDi e inDrive.">
+<meta name="theme-color" content="#030b18"><meta name="description" content="Ganancias y gastos de Uber, DiDi e inDrive.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:ital,wght@0,700;1,700&display=swap">
 <title>TriRuta | Uber, DiDi e inDrive</title>
 <style>
@@ -31,21 +31,24 @@ input{width:100%;min-width:0;min-height:44px;background:var(--in);border:1px sol
 @media(max-width:360px){.formgrid{grid-template-columns:1fr}}
 
 /* TriRuta */
-:root{--bg:#14063a;--p:#22104f;--in:#190a40;--line:#4a2a8f;--muted:#c4b5f0;--cyan:#00e5ff;--blue:#7b2cff;--green:#3dffa0;--red:#ff4d8d;--uber:#00d4ff;--didi:#ff7a00;--indrive:#b8ff1a}
-body{background:radial-gradient(600px 400px at 0 0,#ff2e8855,transparent),radial-gradient(700px 500px at 100% 10%,#00d4ff44,transparent),var(--bg)}
-h1{font-size:clamp(36px,9vw,56px);background:linear-gradient(90deg,var(--uber),#ff3d9a,var(--didi));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
-.vehicle{border-image:linear-gradient(90deg,var(--uber),var(--didi),var(--indrive)) 1}.panel{box-shadow:0 14px 34px #0006}
-button,.filebtn{background:linear-gradient(120deg,#7b2cff,#ff2e88);font-weight:600}
-.metric:nth-child(1){background:linear-gradient(135deg,#0067ff,#00b8d9)}.metric:nth-child(2){background:linear-gradient(135deg,#c2185b,#ff5a5f)}.metric:nth-child(4){background:linear-gradient(135deg,#6a1bff,#b14cff)}.metric small{color:#fff}
-.metric:nth-child(3){background:linear-gradient(120deg,#3b0a8f,#8a0f7a);border:2px solid #ff3d9a}
+:root{--bg:#030b18;--p:#081a33;--in:#051226;--line:#14509a;--muted:#a8c4e6;--cyan:#17c8ff;--blue:#0a63d6;--green:#6dea3f;--red:#ff6b7d;--uber:#f4f8ff;--didi:#ff6b1a;--indrive:#b5ee1c}
+body{background:radial-gradient(900px 480px at 50% -60px,#0d4f9e,transparent),var(--bg)}
+h1{font-size:clamp(36px,9vw,56px);background:linear-gradient(90deg,#fff 0 34%,#17c8ff 40%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.vehicle{border-image:linear-gradient(90deg,transparent,#17c8ff,transparent) 1}.panel{box-shadow:0 14px 34px #0006}
+button,.filebtn{background:linear-gradient(180deg,#1186f0,#0850b4);font-weight:600}
+.metric:nth-child(1){background:linear-gradient(135deg,#0a63d6,#0d93d8)}.metric:nth-child(2){background:linear-gradient(135deg,#0b2b55,#123f7a)}.metric:nth-child(4){background:linear-gradient(135deg,#0b2b55,#123f7a)}.metric small{color:#fff}
+.metric:nth-child(3){background:linear-gradient(180deg,#0b2f61,#051226);border:2px solid #17c8ff;box-shadow:0 0 22px #17c8ff66}
 .uber{--c:var(--uber)}.didi{--c:var(--didi)}.indrive{--c:var(--indrive)}
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.apps div{background:var(--c);color:#12052e;border-radius:12px;padding:10px;font-weight:600}.apps b{display:block;font:700 clamp(17px,4.6vw,30px) 'Barlow Semi Condensed',sans-serif}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.apps div{background:var(--c);color:#030b18;border-radius:12px;padding:10px;font-weight:600}.apps b{display:block;font:700 clamp(17px,4.6vw,30px) 'Barlow Semi Condensed',sans-serif}
 .chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:170px;margin-bottom:14px}.day{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;font-size:12px;color:var(--muted)}.day i{display:block;background:var(--c)}.day i:first-of-type{border-radius:6px 6px 0 0}
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.pick label{margin:0;position:relative}.pick input{position:absolute;opacity:0}.pick span{display:block;text-align:center;padding:12px 4px;border:2px solid var(--c);border-radius:12px;color:var(--c);font-weight:600;font-size:16px;cursor:pointer}.pick input:checked+span{background:var(--c);color:#12052e}.pick input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.badge{background:var(--c);color:#12052e;border-radius:20px;padding:1px 9px;font-weight:600}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.pick label{margin:0;position:relative}.pick input{position:absolute;opacity:0}.pick span{display:block;text-align:center;padding:12px 4px;border:2px solid var(--c);border-radius:12px;color:var(--c);font-weight:600;font-size:16px;cursor:pointer}.pick input:checked+span{background:var(--c);color:#030b18}.pick input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.badge{background:var(--c);color:#030b18;border-radius:20px;padding:1px 9px;font-weight:600}
+.panel{border-color:#14509a;box-shadow:0 0 18px #17c8ff22,0 14px 34px #0006}header img{width:112px;height:112px;border-radius:24px}@media(max-width:620px){header img{width:88px;height:88px}}
+#form.didi .formgrid>*{order:6}#form.didi .formgrid>:first-child{order:1}#form.didi .field:has(#cashIn){order:2}#form.didi .f-online{order:3}#form.didi .field:has(#incomeIn){order:4}#form.didi .only-didi:not(.f-online){order:5}
+#form.didi input[readonly]{border-color:var(--didi);color:var(--didi);font-weight:600}#form.didi .field:has(#cashIn) label,#form.didi .only-didi label{color:#ffb185}
 </style></head>
 <body><main class="wrap">
-<header><img src="icon-192.png" alt=""><div><h1>TriRuta</h1><p>Uber, DiDi e inDrive en un solo lugar</p></div><div class="sync"><span id="status">Solo en este equipo</span><button class="secondary" id="install" hidden>Instalar app</button><button id="auth" hidden>Entrar con Google</button></div></header>
+<header><img src="icon-512.png" alt="Logo de TriRuta"><div><h1>TriRuta</h1><p>Uber, DiDi e inDrive en un solo lugar</p></div><div class="sync"><span id="status">Solo en este equipo</span><button class="secondary" id="install" hidden>Instalar app</button><button id="auth" hidden>Entrar con Google</button></div></header>
 <section class="vehicle"><div><b>Peugeot 208 · Modelo 2018</b><span>1.560 cc · Diésel · Hatchback</span></div><div><b>Alquiler habitual: $90.000/día</b><span>Editable en cada jornada</span></div></section>
 <section class="panel">
 <div class="controls" style="justify-content:space-between"><h2 style="margin:0">Resumen semanal</h2><div class="weeknav"><button class="secondary" id="prev">‹</button><strong id="week">—</strong><button class="secondary" id="next">›</button></div></div>
@@ -65,6 +68,12 @@ button,.filebtn{background:linear-gradient(120deg,#7b2cff,#ff2e88);font-weight:6
 <section class="panel"><h2 id="formTitle">Registrar jornada</h2><div class="controls" style="margin-bottom:14px"><label class="filebtn" for="shot" style="margin:0;background:var(--blue)">Leer captura</label><input class="hidden" id="shot" type="file" accept="image/*"><span class="hint" id="ocrMsg" role="status">Pantallazo de un día: Uber o DiDi.</span></div><form id="form"><div class="pick"><label class="uber"><input type="radio" name="plat" value="uber" checked><span>Uber</span></label><label class="didi"><input type="radio" name="plat" value="didi"><span>DiDi</span></label><label class="indrive"><input type="radio" name="plat" value="indrive"><span>inDrive</span></label></div><div class="formgrid">
 <div class="field"><label for="date">Fecha</label><input id="date" type="date" required></div>
 <div class="field"><label for="incomeIn">Ganancias totales (COP)</label><input id="incomeIn" type="number" min="0" required placeholder="Ej. 247484"></div>
+<div class="field only-didi f-online" hidden><label for="d_online">Ganancias en línea (COP)</label><input id="d_online" type="number" min="0" value="0"></div>
+<div class="field only-didi f-tarifa" hidden><label for="d_tarifa">Tarifa de la renta</label><input id="d_tarifa" type="number" min="0" value="0"></div>
+<div class="field only-didi f-premio" hidden><label for="d_premio">Premio</label><input id="d_premio" type="number" min="0" value="0"></div>
+<div class="field only-didi f-propina" hidden><label for="d_propina">Propina</label><input id="d_propina" type="number" min="0" value="0"></div>
+<div class="field only-didi f-reembolso" hidden><label for="d_reembolso">Reembolso de DiDi</label><input id="d_reembolso" type="number" min="0" value="0"></div>
+<div class="field only-didi f-otro" hidden><label for="d_otro">Otro</label><input id="d_otro" type="number" min="0" value="0"></div>
 <div class="field"><label for="pass">Pase o comisión (COP)</label><input id="pass" type="number" min="0" value="0"></div>
 <div class="field"><label for="fuel">Diésel pagado ese día (COP)</label><input id="fuel" type="number" min="0" value="0"></div>
 <div class="field"><label for="rent">Alquiler del vehículo (COP)</label><input id="rent" type="number" min="0" value="90000"></div>
@@ -78,7 +87,7 @@ button,.filebtn{background:linear-gradient(120deg,#7b2cff,#ff2e88);font-weight:6
 <section class="panel"><div class="controls" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Detalle de jornadas</h2><div class="controls"><button class="secondary" id="csv">Exportar CSV</button><button class="secondary" id="backup">Respaldo JSON</button></div></div>
 <div class="tablewrap"><table><thead><tr><th>Fecha</th><th>App</th><th class="num">Ganancias</th><th class="num">Pase</th><th class="num">Diésel</th><th class="num">Alquiler</th><th class="num">Otros</th><th class="num">Reembolso</th><th class="num">Neto</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" class="empty">No hay jornadas en esta semana.</p></section>
 <section class="panel"><h2>Respaldo de información</h2><div class="controls"><label class="filebtn" for="restore" style="margin:0">Importar JSON</label><input class="hidden" id="restore" type="file" accept="application/json"><button class="danger" id="clear">Borrar todos los registros</button></div><div class="hint">Entra con la misma cuenta de Google en el celular y el PC para ver los mismos datos en vivo. El respaldo JSON sigue disponible.</div></section>
-<p class="foot">Valores en pesos colombianos. Control estimado; verifica siempre cada aplicación.</p>
+<p class="foot">Versión 7 · Valores en pesos colombianos. Control estimado; verifica siempre cada aplicación.</p>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
 <script>
@@ -94,7 +103,14 @@ function list(){return data.filter(x=>x.date>=start()&&x.date<=end()).sort((a,b)
 function net(x){return +x.income + +x.adjust - +x.pass - +x.fuel - +x.rent - +x.other}
 function fmtDate(s){return dt(s).toLocaleDateString('es-CO',{day:'2-digit',month:'short'})}
 const APPS={uber:'Uber',didi:'DiDi',indrive:'inDrive'},plat=x=>APPS[x.platform]?x.platform:'uber';
-const picked=()=>document.querySelector('[name=plat]:checked').value,pick=p=>document.querySelector(`[name=plat][value=${p}]`).checked=true;
+const picked=()=>document.querySelector('[name=plat]:checked').value,pick=p=>{document.querySelector(`[name=plat][value=${p}]`).checked=true;applyPlat()};
+const DIDI=['online','tarifa','premio','propina','reembolso','otro'];
+const LABELS={uber:{incomeIn:'Ganancias totales (COP)',cashIn:'Efectivo recibido (COP)',pass:'Pase de Uber (COP)',tripsIn:'Viajes',hoursIn:'Horas conectado'},didi:{incomeIn:'Total del día (se suma solo)',cashIn:'Ganancias efectivo (COP)',pass:'Comisión DiDi (COP)',tripsIn:'Arriendos (viajes)',hoursIn:'Horas conectado'},indrive:{incomeIn:'Ganancias totales (COP)',cashIn:'Efectivo recibido (COP)',pass:'Comisión inDrive (COP)',tripsIn:'Viajes',hoursIn:'Horas conectado'}};
+function applyPlat(){const p=picked(),d=p==='didi';$('form').className=p;for(const k in LABELS[p])document.querySelector(`label[for=${k}]`).textContent=LABELS[p][k];document.querySelectorAll('.only-didi').forEach(e=>e.hidden=!d);$('adjust').closest('.field').hidden=d;$('incomeIn').readOnly=d;if(d)$('adjust').value=0}
+function didiTotal(){$('incomeIn').value=(+$('cashIn').value||0)+(+$('d_online').value||0)}
+function loadDidi(x){DIDI.forEach(k=>$('d_'+k).value=x?.didi?.[k]??(k==='online'&&x?Math.max(0,x.income-x.cash):0))}
+document.querySelectorAll('[name=plat]').forEach(r=>r.onchange=()=>{applyPlat();if(picked()==='didi'){$('d_online').value=Math.max(0,(+$('incomeIn').value||0)-(+$('cashIn').value||0));didiTotal()}});
+['cashIn','d_online'].forEach(k=>$(k).addEventListener('input',()=>picked()==='didi'&&didiTotal()));
 function drawApps(a){const tot=l=>l.reduce((s,x)=>s+(+x.income||0),0);$('apps').innerHTML=Object.entries(APPS).map(([k,n])=>`<div class="${k}">${n}<b>${money(tot(a.filter(x=>plat(x)===k)))}</b></div>`).join('');const days=[...Array(7)].map((_,i)=>{const d=dt(start());d.setDate(d.getDate()+i);return a.filter(x=>x.date===iso(d))}),max=Math.max(1,...days.map(tot));$('chart').innerHTML=days.map((l,i)=>`<div class="day">${Object.keys(APPS).map(k=>{const v=tot(l.filter(x=>plat(x)===k));return v?`<i class="${k}" style="height:${v/max*140}px"></i>`:''}).join('')}<span>${'LMMJVSD'[i]}</span></div>`).join('')}
 // El alquiler se cobra una vez por día, sin importar cuántas apps uses.
 function dayRent(){if(!editing)$('rent').value=data.some(x=>x.date===$('date').value&&+x.rent)?0:90000}
@@ -102,15 +118,15 @@ function render(){let a=list(),sum=k=>a.reduce((s,x)=>s+(+x[k]||0),0),inc=sum('i
 $('week').textContent=fmtDate(start())+' – '+fmtDate(end());$('income').textContent=money(inc);$('costs').textContent=money(cost);$('profit').textContent=money(profit);$('profit').className=profit>=0?'positive':'negative';$('trips').textContent=trips;
 drawApps(a);$('payout').textContent=money(a.filter(x=>plat(x)!=='indrive').reduce((s,x)=>s+ +x.income+ +x.adjust- +x.cash- +x.pass,0));$('cash').textContent=money(cash);$('hours').textContent=hrs.toLocaleString('es-CO')+' h';$('hourly').textContent=money(hrs?profit/hrs:0);$('gallons').textContent=price? (fuel/price).toLocaleString('es-CO',{maximumFractionDigits:2})+' gal':'Ingresa precio';$('daily').textContent=money(days?profit/days:0);
 $('rows').innerHTML=a.map(x=>`<tr><td data-label="Fecha">${fmtDate(x.date)}</td><td data-label="App"><span class="badge ${plat(x)}">${APPS[plat(x)]}</span></td><td data-label="Ganancias" class="num">${money(x.income)}</td><td data-label="Pase" class="num">${money(x.pass)}</td><td data-label="Diésel" class="num">${money(x.fuel)}</td><td data-label="Alquiler" class="num">${money(x.rent)}</td><td data-label="Otros" class="num">${money(x.other)}</td><td data-label="Reembolso" class="num">${money(x.adjust)}</td><td data-label="Neto" class="num ${net(x)>=0?'positive':'negative'}">${money(net(x))}</td><td data-label="Acciones"><span><button class="secondary" data-edit="${x.id}">Editar</button> <button class="danger" data-del="${x.id}">Borrar</button></span></td></tr>`).join('');$('empty').classList.toggle('hidden',a.length>0)}
-function reset(){editing=null;$('form').reset();$('date').value=focusDate;$('pass').value=0;$('fuel').value=0;$('rent').value=90000;$('other').value=0;$('adjust').value=0;$('cashIn').value=0;$('hoursIn').value=0;$('tripsIn').value=0;$('formTitle').textContent='Registrar jornada';$('save').textContent='Guardar jornada';$('cancel').hidden=true;dayRent()}
-$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||String(Date.now()),date:$('date').value,platform:picked(),income:+$('incomeIn').value||0,pass:+$('pass').value||0,fuel:+$('fuel').value||0,rent:+$('rent').value||0,other:+$('other').value||0,adjust:+$('adjust').value||0,cash:+$('cashIn').value||0,hours:+$('hoursIn').value||0,trips:+$('tripsIn').value||0};let i=data.findIndex(v=>v.id===x.id);if(i<0)data.push(x);else data[i]=x;focusDate=x.date;persist();cloudSet(x);reset();render()};
-$('rows').onclick=e=>{let id=e.target.dataset.edit||e.target.dataset.del;if(!id)return;let x=data.find(v=>v.id===id);if(e.target.dataset.edit){editing=id;$('date').value=x.date;pick(plat(x));[['incomeIn','income'],['pass','pass'],['fuel','fuel'],['rent','rent'],['other','other'],['adjust','adjust'],['cashIn','cash'],['hoursIn','hours'],['tripsIn','trips']].forEach(([a,b])=>$(a).value=x[b]);$('formTitle').textContent='Editar jornada';$('save').textContent='Actualizar jornada';$('cancel').hidden=false;scrollTo({top:0,behavior:'smooth'})}else if(confirm('¿Borrar jornada '+x.date+'?')){data=data.filter(v=>v.id!==id);persist();cloudDel(id);render()}};
+function reset(){editing=null;$('form').reset();$('date').value=focusDate;$('pass').value=0;$('fuel').value=0;$('rent').value=90000;$('other').value=0;$('adjust').value=0;$('cashIn').value=0;$('hoursIn').value=0;$('tripsIn').value=0;$('formTitle').textContent='Registrar jornada';$('save').textContent='Guardar jornada';$('cancel').hidden=true;applyPlat();dayRent()}
+$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||String(Date.now()),date:$('date').value,platform:picked(),income:+$('incomeIn').value||0,pass:+$('pass').value||0,fuel:+$('fuel').value||0,rent:+$('rent').value||0,other:+$('other').value||0,adjust:+$('adjust').value||0,cash:+$('cashIn').value||0,hours:+$('hoursIn').value||0,trips:+$('tripsIn').value||0};if(x.platform==='didi')x.didi=Object.fromEntries(DIDI.map(k=>[k,+$('d_'+k).value||0]));let i=data.findIndex(v=>v.id===x.id);if(i<0)data.push(x);else data[i]=x;focusDate=x.date;persist();cloudSet(x);reset();render()};
+$('rows').onclick=e=>{let id=e.target.dataset.edit||e.target.dataset.del;if(!id)return;let x=data.find(v=>v.id===id);if(e.target.dataset.edit){editing=id;$('date').value=x.date;pick(plat(x));loadDidi(x);[['incomeIn','income'],['pass','pass'],['fuel','fuel'],['rent','rent'],['other','other'],['adjust','adjust'],['cashIn','cash'],['hoursIn','hours'],['tripsIn','trips']].forEach(([a,b])=>$(a).value=x[b]);$('formTitle').textContent='Editar jornada';$('save').textContent='Actualizar jornada';$('cancel').hidden=false;scrollTo({top:0,behavior:'smooth'})}else if(confirm('¿Borrar jornada '+x.date+'?')){data=data.filter(v=>v.id!==id);persist();cloudDel(id);render()}};
 $('cancel').onclick=reset;$('prev').onclick=()=>{let d=dt(start());d.setDate(d.getDate()-7);focusDate=iso(d);render()};$('next').onclick=()=>{let d=dt(start());d.setDate(d.getDate()+7);focusDate=iso(d);render()};$('date').onchange=()=>{focusDate=$('date').value;dayRent();render()};$('dieselPrice').oninput=()=>{persist();cloudPrice();render()};
 function dl(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $('csv').onclick=()=>{let rows=[['Fecha','App','Ganancias COP','Pase COP','Diesel COP','Alquiler COP','Otros COP','Reembolsos COP','Efectivo recibido COP','Horas','Viajes','Utilidad COP'],...list().map(x=>[x.date,APPS[plat(x)],x.income,x.pass,x.fuel,x.rent,x.other,x.adjust,x.cash,x.hours,x.trips,net(x)])];dl('triruta-'+start()+'.csv','\ufeff'+rows.map(r=>r.join(';')).join('\n'),'text/csv;charset=utf-8')};
 $('backup').onclick=()=>dl('respaldo-triruta.json',JSON.stringify({entries:data,dieselPrice:$('dieselPrice').value},null,2),'application/json');
 $('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v.entries))throw 0;const old=data;data=v.entries.map(x=>({...x,id:String(x.id)}));old.filter(o=>!data.some(x=>x.id===o.id)).forEach(o=>cloudDel(o.id));data.forEach(cloudSet);$('dieselPrice').value=v.dieselPrice||'';persist();cloudPrice();render();alert('Respaldo importado.')}catch{alert('No se pudo importar el archivo.')}e.target.value=''};
-$('clear').onclick=()=>{if(confirm('¿Borrar todos los registros? Si iniciaste sesión, se borran también en tus otros equipos.')){data.forEach(x=>cloudDel(x.id));data=[];persist();render();reset()}};render();dayRent();
+$('clear').onclick=()=>{if(confirm('¿Borrar todos los registros? Si iniciaste sesión, se borran también en tus otros equipos.')){data.forEach(x=>cloudDel(x.id));data=[];persist();render();reset()}};render();applyPlat();dayRent();
 
 let ref=null,stops=[];
 const status=(t,live)=>{$('status').textContent=t;$('status').className=live?'live':''};
@@ -145,5 +161,88 @@ if(window.FIREBASE_CONFIG&&window.firebase){
 let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;$('install').hidden=false});
 $('install').onclick=()=>{prompt_.prompt();$('install').hidden=true};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script><script src="ocr.js"></script>
+</script><script>
+// Lee una captura de Ganancias de Uber en el propio navegador (la imagen no se envía a ningún servidor).
+function parseDidi(t){
+  const n=v=>+v.replace(/\D/g,''), m=t.split(/Desglose/i)[0].match(/\$\s?([\d.,]+)[ \t]+\$\s?([\d.,]+)/);
+  const d=t.match(/(?:^|\n)\s*(\d{1,2})\s*(ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)[a-z]*\.?(?!\s*[-–—]\s*\d)/i);
+  const range=/\d\s*[a-z]{3}\.?\s*[-–—]\s*\d{1,2}\s*[a-z]{3}|[a-z]{3}\.?\s+20\d\d/i.test(t);
+  const amt=l=>{const x=t.match(new RegExp(l+'[^\\n$]*\\$\\s?([\\d.,]+)','i'));return x?n(x[1]):0};
+  const tr=t.match(/(?:^|\n)\s*(\d{1,3})\s*\n+\s*Arriendos/i);
+  return {trips:tr?+tr[1]:null,parts:{tarifa:amt('Tarifa\\s+de\\s+la'),premio:amt('Premio'),propina:amt('Propina'),reembolso:amt('Reembolso'),otro:amt('Otro')},range,cash:m?n(m[1]):null,income:m?n(m[1])+n(m[2]):null,day:d?{d:+d[1],m:'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ').indexOf(d[2].slice(0,3).toLowerCase())}:null};
+}
+function parseUber(t){
+  // el lector a veces confunde el 1 con la letra l
+  t=t.replace(/l(?=\d|dic|h|m\b)/g,'1').replace(/(?<=\d|h)l/g,'1');
+  const num=re=>{const m=t.match(re);return m?+m[1].replace(/[.,\s]/g,''):null};
+  const N='COP\\s*([\\d.,]+)', r=s=>num(new RegExp(s+N,'i'));
+  const income=r('Ganancias\\s+totales\\s*'), sub=r('Costo\\s+de\\s+suscrip[\\s\\S]{0,60}?')||0;
+  const gastos=r('Gastos[\\s\\S]{0,15}?')||0, ajuste=r('Ajuste[\\s\\S]{0,90}?')||0, peaje=r('Peaje[^\\n]*?')||0;
+  const tax=Math.max(0,gastos-sub), h=t.match(/(\d{1,2})\s*h\s*(\d{1,2}|[lI])\s*m/i);
+  const trips=t.match(/Viajes[^\n]*\n+[^\n]*?\d\s*m\s+(\d{1,3})/i);
+  const w=t.match(/(\d{1,2})\s*(ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)[a-z.]*\s*[-–—]\s*\d{1,2}/i);
+  return {income, pass:sub+Math.max(0,tax-ajuste), adjust:Math.max(0,ajuste-tax), peaje,
+    cash:r('Efectivo\\s+recibido[^\\n]*\\n+[^\\n]*?')||0,
+    hours:h?Math.round((+h[1]+(+h[2]||1)/60)*100)/100:null, trips:trips?+trips[1]:null,
+    week:w?{d:+w[1],m:'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ').indexOf(w[2].slice(0,3).toLowerCase())}:null};
+}
+// Día elegido = posición de la barra azul del gráfico (0 = lunes).
+function dayIndex(px,width,height){
+  const cols=new Array(width).fill(0);
+  for(let y=Math.round(width*.45);y<Math.min(height,width*.95);y++)for(let x=0;x<width;x++){
+    const i=(y*width+x)*4;if(px[i]<80&&px[i+1]>80&&px[i+1]<150&&px[i+2]>210)cols[x]++}
+  const max=Math.max(...cols);if(max<8)return null;
+  const xs=cols.map((v,x)=>v>max*.8?x:-1).filter(x=>x>=0),x=xs[xs.length>>1];
+  const d=Math.round((x/width-.124)/.125);return d>=0&&d<7?d:null;
+}
+if(typeof document!=='undefined'){
+  const $=id=>document.getElementById(id), say=t=>$('ocrMsg').textContent=t;
+  const loadLib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+  // Carga la jornada de esa fecha y aplicación si ya existe, para no duplicarla.
+  const fill=(app,date,vals)=>{
+    reset();pick(app);
+    loadDidi(null);
+    const old=date&&data.find(x=>x.date===date&&plat(x)===app);
+    if(old){editing=old.id;[['pass','pass'],['rent','rent'],['fuel','fuel'],['other','other'],['adjust','adjust'],['hoursIn','hours'],['tripsIn','trips']].forEach(([a,b])=>$(a).value=old[b]);$('formTitle').textContent='Editar jornada';$('save').textContent='Actualizar jornada';$('cancel').hidden=false}
+    if(old){loadDidi(old);$('cashIn').value=old.cash}
+    $('date').value=date;if(date){focusDate=date;dayRent();render()}
+    for(const k in vals)$(k).value=vals[k];
+  };
+  $('shot').onchange=async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    say('Leyendo la captura…');$('save').disabled=true;
+    try{
+      await loadLib();
+      const w=await Tesseract.createWorker('spa');
+      const img=await createImageBitmap(f),c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+      const g=c.getContext('2d');g.drawImage(img,0,0);
+      const raw=g.getImageData(0,0,c.width,c.height),dark=new ImageData(new Uint8ClampedArray(raw.data),c.width,c.height),p=dark.data;
+      let lum=0;for(let i=0;i<p.length;i+=400)lum+=p[i];
+      // DiDi usa fondo oscuro: se invierten los colores para leer mejor.
+      if(lum/(p.length/400)<128){for(let i=0;i<p.length;i+=4){p[i]=255-p[i];p[i+1]=255-p[i+1];p[i+2]=255-p[i+2]}g.putImageData(dark,0,0)}
+      const {data:{text}}=await w.recognize(c);await w.terminate();
+      if(/DiDi|Tus\s+ganancias|Tarifa\s+de\s+la\s+renta/i.test(text)){
+        const q=parseDidi(text);
+        if(q.range)return say('Esa captura es semanal o mensual. En DiDi usa la pestaña "Diario".');
+        if(q.income===null)return say('No veo el total. Toma la parte de arriba de la pestaña "Diario" de DiDi.');
+        let date='';if(q.day){const n=new Date();let d=new Date(n.getFullYear(),q.day.m,q.day.d);if(d>n)d.setFullYear(d.getFullYear()-1);date=iso(d)}
+        fill('didi',date,{incomeIn:q.income,cashIn:q.cash,d_online:q.income-q.cash,...Object.fromEntries(Object.entries(q.parts).map(([k,v])=>['d_'+k,v]))});if(q.trips!==null)$('tripsIn').value=q.trips;
+        return say('DiDi leído. Revisa, completa comisión, horas y viajes, y guarda.'+(date?'':' Elige la fecha.'));
+      }
+      const v=parseUber(text);
+      if(v.income===null)return say('No encontré "Ganancias totales". Usa una captura completa de la pantalla de Ganancias de un día.');
+      const di=dayIndex(raw.data,c.width,c.height);
+      let date=null;
+      if(v.week&&di!==null){const n=new Date();let d=new Date(n.getFullYear(),v.week.m,v.week.d+di);if(d>n)d.setFullYear(d.getFullYear()-1);date=iso(d)}
+      fill('uber',date||'',{});
+      $('incomeIn').value=v.income;$('pass').value=v.pass;$('adjust').value=v.adjust;$('cashIn').value=v.cash;
+      if(v.hours!==null)$('hoursIn').value=v.hours;
+      if(v.trips!==null)$('tripsIn').value=v.trips;
+      if(v.peaje&&!+$('other').value)$('other').value=v.peaje;
+      say('Revisa los valores, completa el diésel y guarda.'+(date?'':' Elige la fecha: no se ve en la captura.')+(v.peaje?' Puse el peaje en "Otros gastos"; bórralo si no lo pagaste tú.':'')+(v.hours===null||v.trips===null?' Faltan horas o viajes.':''));
+    }catch(err){console.error(err);say('No se pudo leer. Revisa tu internet e intenta de nuevo. Detalle: '+(err?.message||err||'no se descargó el lector'))}
+    finally{$('save').disabled=false}
+  };
+}
+</script>
 </body></html>
