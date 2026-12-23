@@ -47,6 +47,7 @@ button,.filebtn{background:linear-gradient(180deg,#1186f0,#0850b4);font-weight:6
 #form.didi .formgrid>*{order:6}#form.didi .formgrid>:first-child{order:1}#form.didi .field:has(#cashIn){order:2}#form.didi .f-online{order:3}#form.didi .field:has(#incomeIn){order:4}#form.didi .only-didi:not(.f-online){order:5}
 #form.didi input[readonly]{border-color:var(--didi);color:var(--didi);font-weight:600}#form.didi .field:has(#cashIn) label,#form.didi .only-didi label{color:#ffb185}
 .daycards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0}.dc{background:var(--in);border:2px solid var(--green);border-radius:16px;padding:14px}.dc.loss{border-color:var(--red)}.dc h3{margin:0;font-size:15px;color:var(--muted)}.dc strong{display:block;font:700 30px 'Barlow Semi Condensed',sans-serif;color:var(--green)}.dc.loss strong{color:var(--red)}.dc dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0;font-size:14px}.dc dt{color:var(--muted)}.dc dd{margin:0;text-align:right}.dc p{margin:0;font-weight:600;font-size:14px}
+.split{margin:12px 0 4px}.split div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}.split b{white-space:nowrap}.split .t{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:600}
 </style></head>
 <body><main class="wrap">
 <header><img src="icon-512.png" alt="Logo de TriRuta"><div><h1>TriRuta</h1><p>Uber, DiDi e inDrive en un solo lugar</p></div><div class="sync"><span id="status">Solo en este equipo</span><button class="secondary" id="install" hidden>Instalar app</button><button id="auth" hidden>Entrar con Google</button></div></header>
@@ -76,6 +77,10 @@ button,.filebtn{background:linear-gradient(180deg,#1186f0,#0850b4);font-weight:6
 <div class="field only-didi f-propina" hidden><label for="d_propina">Propina</label><input id="d_propina" type="number" min="0" value="0"></div>
 <div class="field only-didi f-reembolso" hidden><label for="d_reembolso">Reembolso de DiDi</label><input id="d_reembolso" type="number" min="0" value="0"></div>
 <div class="field only-didi f-otro" hidden><label for="d_otro">Otro</label><input id="d_otro" type="number" min="0" value="0"></div>
+<div class="field only-uber"><label for="u_tarifa">Tarifa neta</label><input id="u_tarifa" type="number" min="0" value="0"></div>
+<div class="field only-uber"><label for="u_incentivos">Incentivos</label><input id="u_incentivos" type="number" min="0" value="0"></div>
+<div class="field only-uber"><label for="u_extra">Extra (propina)</label><input id="u_extra" type="number" min="0" value="0"></div>
+<div class="field only-uber"><label for="u_otras">Otras ganancias</label><input id="u_otras" type="number" min="0" value="0"></div>
 <div class="field"><label for="pass">Pase o comisión (COP)</label><input id="pass" type="number" min="0" value="0"></div>
 <div class="field"><label for="fuel">Diésel pagado ese día (COP)</label><input id="fuel" type="number" min="0" value="0"></div>
 <div class="field"><label for="kmStart">Kilometraje al empezar el día</label><input id="kmStart" type="number" min="0" step="any" value="0"></div>
@@ -86,12 +91,12 @@ button,.filebtn{background:linear-gradient(180deg,#1186f0,#0850b4);font-weight:6
 <div class="field"><label for="cashIn">Efectivo recibido de pasajeros (COP)</label><input id="cashIn" type="number" min="0" value="0"></div>
 <div class="field"><label for="hoursIn">Horas conectado</label><input id="hoursIn" type="number" min="0" step="any" value="0"></div>
 <div class="field"><label for="tripsIn">Viajes</label><input id="tripsIn" type="number" min="0" value="0"></div>
-</div><div class="actions"><button type="submit" id="save">Guardar jornada</button><button type="button" class="secondary" id="cancel" hidden>Cancelar edición</button></div></form>
+</div><div class="split" id="preview" aria-live="polite"></div><div class="actions"><button type="submit" id="save">Guardar jornada</button><button type="button" class="secondary" id="cancel" hidden>Cancelar edición</button></div></form>
 <div class="hint">Copia las ganancias totales tal como aparecen en cada aplicación. En Pase o comisión anota lo que la plataforma te cobró ese día.</div></section>
 <section class="panel"><div class="controls" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Detalle de jornadas</h2><div class="controls"><button class="secondary" id="csv">Exportar CSV</button><button class="secondary" id="backup">Respaldo JSON</button></div></div>
-<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>App</th><th class="num">Ganancias</th><th class="num">Pase</th><th class="num">Diésel</th><th class="num">Alquiler</th><th class="num">Otros</th><th class="num">Reembolso</th><th class="num">Neto</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" class="empty">No hay jornadas en esta semana.</p></section>
+<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>App</th><th class="num">Ganancias</th><th class="num">Efectivo</th><th class="num">Pase</th><th class="num">Diésel</th><th class="num">Alquiler</th><th class="num">Otros</th><th class="num">Reembolso</th><th class="num">Neto</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" class="empty">No hay jornadas en esta semana.</p></section>
 <section class="panel"><h2>Respaldo de información</h2><div class="controls"><label class="filebtn" for="restore" style="margin:0">Importar JSON</label><input class="hidden" id="restore" type="file" accept="application/json"><button class="danger" id="clear">Borrar todos los registros</button></div><div class="hint">Entra con la misma cuenta de Google en el celular y el PC para ver los mismos datos en vivo. El respaldo JSON sigue disponible.</div></section>
-<p class="foot">Versión 8 · Valores en pesos colombianos. Control estimado; verifica siempre cada aplicación.</p>
+<p class="foot">Versión 10 · Valores en pesos colombianos. Control estimado; verifica siempre cada aplicación.</p>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script>
 <script>
@@ -111,9 +116,11 @@ const picked=()=>document.querySelector('[name=plat]:checked').value,pick=p=>{do
 let ref=null,stops=[];
 const DIDI=['online','tarifa','premio','propina','reembolso','otro'];
 const LABELS={uber:{incomeIn:'Ganancias totales (COP)',cashIn:'Efectivo recibido (COP)',pass:'Pase de Uber (COP)',tripsIn:'Viajes',hoursIn:'Horas conectado'},didi:{incomeIn:'Total del día (se suma solo)',cashIn:'Ganancias efectivo (COP)',pass:'Comisión DiDi (COP)',tripsIn:'Arriendos (viajes)',hoursIn:'Horas conectado'},indrive:{incomeIn:'Ganancias totales (COP)',cashIn:'Efectivo recibido (COP)',pass:'Comisión inDrive (COP)',tripsIn:'Viajes',hoursIn:'Horas conectado'}};
-function applyPlat(){const p=picked(),d=p==='didi';$('form').className=p;for(const k in LABELS[p])document.querySelector(`label[for=${k}]`).textContent=LABELS[p][k];document.querySelectorAll('.only-didi').forEach(e=>e.hidden=!d);$('adjust').closest('.field').hidden=d;$('incomeIn').readOnly=d;if(d)$('adjust').value=0}
+const UBER=['tarifa','incentivos','extra','otras'];
+function applyPlat(){document.querySelectorAll('.only-uber').forEach(e=>e.hidden=picked()!=='uber');const p=picked(),d=p==='didi';$('form').className=p;for(const k in LABELS[p])document.querySelector(`label[for=${k}]`).textContent=LABELS[p][k];document.querySelectorAll('.only-didi').forEach(e=>e.hidden=!d);$('adjust').closest('.field').hidden=d;$('incomeIn').readOnly=d;if(d)$('adjust').value=0}
 function didiTotal(){$('incomeIn').value=(+$('cashIn').value||0)+(+$('d_online').value||0)}
-function loadDidi(x){DIDI.forEach(k=>$('d_'+k).value=x?.didi?.[k]??(k==='online'&&x?Math.max(0,x.income-x.cash):0))}
+UBER.forEach(k=>$('u_'+k).addEventListener('input',()=>{const t=UBER.reduce((s,j)=>s+(+$('u_'+j).value||0),0);if(t)$('incomeIn').value=t}));
+function loadDidi(x){UBER.forEach(k=>$('u_'+k).value=x?.uber?.[k]??0);DIDI.forEach(k=>$('d_'+k).value=x?.didi?.[k]??(k==='online'&&x?Math.max(0,x.income-x.cash):0))}
 document.querySelectorAll('[name=plat]').forEach(r=>r.onchange=()=>{applyPlat();if(picked()==='didi'){$('d_online').value=Math.max(0,(+$('incomeIn').value||0)-(+$('cashIn').value||0));didiTotal()}});
 ['cashIn','d_online'].forEach(k=>$(k).addEventListener('input',()=>picked()==='didi'&&didiTotal()));
 // Rendimiento: el que escribas, o el promedio de tu historial (km recorridos / galones tanqueados).
@@ -124,19 +131,25 @@ $('yield').placeholder=y&&!+$('yield').value?'Promedio: '+y.toFixed(1):'Se calcu
 $('dayCards').innerHTML=[...new Set(a.map(x=>x.date))].sort().reverse().map(d=>{const l=a.filter(x=>x.date===d),s=k=>l.reduce((t,x)=>t+(+x[k]||0),0),km=l.reduce((t,x)=>t+kmOf(x),0),est=km&&y&&price,fuel=est?km/y*price:s('fuel'),gain=s('income')+s('adjust'),cost=s('pass')+fuel+s('rent')+s('other'),res=gain-cost;
 const msg=res<0?'Pérdida: te faltaron '+money(-res)+' para cubrir los gastos.':goal?(res>=goal?'¡Cumpliste tu meta!':'Ganaste, pero te faltaron '+money(goal-res)+' para tu meta.'):'Día con ganancia.';
 const row=(t,v)=>`<dt>${t}</dt><dd>${v}</dd>`;
-return `<div class="dc ${res<0?'loss':''}"><h3>${fmtDate(d)}</h3><strong>${res<0?'−':'+'}${money(Math.abs(res))}</strong><dl>${row('Plataformas',money(gain))}${row('Pases y comisiones','−'+money(s('pass')))}${row(est?'Diésel consumido (est.)':'Diésel tanqueado','−'+money(fuel))}${est?row('Tanqueaste ese día',money(s('fuel'))):''}${row('Alquiler y otros','−'+money(s('rent')+s('other')))}${km?row('Kilómetros',km.toLocaleString('es-CO'))+row('Ganancia por km',money(res/km))+(y?row('Galones consumidos',(km/y).toFixed(2)):''):row('Kilómetros','Sin registrar')}</dl><p>${msg}</p></div>`}).join('')||'<p class="empty">Aún no hay jornadas esta semana.</p>'}
+return `<div class="dc ${res<0?'loss':''}"><h3>${fmtDate(d)}</h3><strong>${res<0?'−':'+'}${money(Math.abs(res))}</strong><dl>${row('Plataformas',money(gain))}${row('Pases y comisiones','−'+money(s('pass')))}${row(est?'Diésel consumido (est.)':'Diésel tanqueado','−'+money(fuel))}${est?row('Tanqueaste ese día',money(s('fuel'))):''}${row('Alquiler y otros','−'+money(s('rent')+s('other')))}${km?row('Kilómetros',km.toLocaleString('es-CO'))+row('Ganancia por km',money(res/km))+(y?row('Galones consumidos',(km/y).toFixed(2)):''):row('Kilómetros','Sin registrar')}</dl><p>${msg}</p><div class="split">${split(l)}</div></div>`}).join('')||'<p class="empty">Aún no hay jornadas esta semana.</p>'}
 // El kilometraje inicial se toma del último final registrado.
 function lastKm(){if(editing)return;const d=$('date').value,same=data.some(x=>x.date===d&&+x.kmStart),prev=data.filter(x=>x.date<d&&+x.kmEnd).sort((a,b)=>b.date.localeCompare(a.date))[0];$('kmStart').value=same?0:(prev?.kmEnd||0);$('kmEnd').value=0}
 ['goal','yield'].forEach(k=>{$(k).value=localStorage.getItem('triruta_'+k)||'';$(k).oninput=()=>{localStorage.setItem('triruta_'+k,$(k).value);ref&&ref.set({[k]:$(k).value},{merge:true}).catch(fail);render()}});
+// El efectivo es parte de la ganancia: ya lo tienes. La plataforma solo consigna la diferencia.
+function split(l){const rows=Object.entries(APPS).map(([k,n])=>{const q=l.filter(x=>plat(x)===k);if(!q.length)return'';const s=f=>q.reduce((t,x)=>t+(+x[f]||0),0),gain=s('income')+s('adjust'),cash=s('cash'),left=gain-s('pass'),bank=left-cash,line=(t,v,c='')=>`<div class="${c}"><span>${t}</span><b>${money(v)}</b></div>`;
+const br=k==='uber'?[['Tarifa neta','tarifa'],['Incentivos','incentivos'],['Extra (propina)','extra'],['Otras ganancias','otras']].map(([t,f])=>{const v=q.reduce((a,x)=>a+(x.uber?.[f]||0),0);return v?line(t,v):''}).join(''):'';
+return br+line(n+': ganancias'+(s('adjust')?' y reembolsos':''),gain)+line('Pase o comisión',-s('pass'))+line('Te quedan de '+n,left,'t')+line('Ya en tu mano (efectivo)',cash)+(k==='indrive'?'':bank>=0?line(n+' te consigna (aprox.)',bank):line('Saldo a favor de '+n+' (aprox.)',-bank))}).join('');return rows}
+function preview(){const v=id=>+$(id).value||0;$('preview').innerHTML=v('incomeIn')?split([{platform:picked(),income:v('incomeIn'),adjust:v('adjust'),pass:v('pass'),cash:v('cashIn')}]):''}
+$('form').addEventListener('input',preview);$('form').addEventListener('change',preview);
 function drawApps(a){drawDays(a);const tot=l=>l.reduce((s,x)=>s+(+x.income||0),0);$('apps').innerHTML=Object.entries(APPS).map(([k,n])=>`<div class="${k}">${n}<b>${money(tot(a.filter(x=>plat(x)===k)))}</b></div>`).join('');const days=[...Array(7)].map((_,i)=>{const d=dt(start());d.setDate(d.getDate()+i);return a.filter(x=>x.date===iso(d))}),max=Math.max(1,...days.map(tot));$('chart').innerHTML=days.map((l,i)=>`<div class="day">${Object.keys(APPS).map(k=>{const v=tot(l.filter(x=>plat(x)===k));return v?`<i class="${k}" style="height:${v/max*140}px"></i>`:''}).join('')}<span>${'LMMJVSD'[i]}</span></div>`).join('')}
 // El alquiler se cobra una vez por día, sin importar cuántas apps uses.
 function dayRent(){if(!editing)$('rent').value=data.some(x=>x.date===$('date').value&&+x.rent)?0:90000;lastKm()}
-function render(){let a=list(),sum=k=>a.reduce((s,x)=>s+(+x[k]||0),0),inc=sum('income'),adj=sum('adjust'),p=sum('pass'),fuel=sum('fuel'),rent=sum('rent'),other=sum('other'),cash=sum('cash'),hrs=sum('hours'),trips=sum('trips'),cost=fuel+rent+other+p,profit=inc+adj-cost,price=+$('dieselPrice').value||0,days=new Set(a.map(x=>x.date)).size;
+function render(){preview();let a=list(),sum=k=>a.reduce((s,x)=>s+(+x[k]||0),0),inc=sum('income'),adj=sum('adjust'),p=sum('pass'),fuel=sum('fuel'),rent=sum('rent'),other=sum('other'),cash=sum('cash'),hrs=sum('hours'),trips=sum('trips'),cost=fuel+rent+other+p,profit=inc+adj-cost,price=+$('dieselPrice').value||0,days=new Set(a.map(x=>x.date)).size;
 $('week').textContent=fmtDate(start())+' – '+fmtDate(end());$('income').textContent=money(inc);$('costs').textContent=money(cost);$('profit').textContent=money(profit);$('profit').className=profit>=0?'positive':'negative';$('trips').textContent=trips;
 drawApps(a);$('payout').textContent=money(a.filter(x=>plat(x)!=='indrive').reduce((s,x)=>s+ +x.income+ +x.adjust- +x.cash- +x.pass,0));$('cash').textContent=money(cash);$('hours').textContent=hrs.toLocaleString('es-CO')+' h';$('hourly').textContent=money(hrs?profit/hrs:0);$('gallons').textContent=price? (fuel/price).toLocaleString('es-CO',{maximumFractionDigits:2})+' gal':'Ingresa precio';$('daily').textContent=money(days?profit/days:0);
-$('rows').innerHTML=a.map(x=>`<tr><td data-label="Fecha">${fmtDate(x.date)}</td><td data-label="App"><span class="badge ${plat(x)}">${APPS[plat(x)]}</span></td><td data-label="Ganancias" class="num">${money(x.income)}</td><td data-label="Pase" class="num">${money(x.pass)}</td><td data-label="Diésel" class="num">${money(x.fuel)}</td><td data-label="Alquiler" class="num">${money(x.rent)}</td><td data-label="Otros" class="num">${money(x.other)}</td><td data-label="Reembolso" class="num">${money(x.adjust)}</td><td data-label="Neto" class="num ${net(x)>=0?'positive':'negative'}">${money(net(x))}</td><td data-label="Acciones"><span><button class="secondary" data-edit="${x.id}">Editar</button> <button class="danger" data-del="${x.id}">Borrar</button></span></td></tr>`).join('');$('empty').classList.toggle('hidden',a.length>0)}
+$('rows').innerHTML=a.map(x=>`<tr><td data-label="Fecha">${fmtDate(x.date)}</td><td data-label="App"><span class="badge ${plat(x)}">${APPS[plat(x)]}</span></td><td data-label="Ganancias" class="num">${money(x.income)}</td><td data-label="Efectivo" class="num">${money(x.cash)}</td><td data-label="Pase" class="num">${money(x.pass)}</td><td data-label="Diésel" class="num">${money(x.fuel)}</td><td data-label="Alquiler" class="num">${money(x.rent)}</td><td data-label="Otros" class="num">${money(x.other)}</td><td data-label="Reembolso" class="num">${money(x.adjust)}</td><td data-label="Neto" class="num ${net(x)>=0?'positive':'negative'}">${money(net(x))}</td><td data-label="Acciones"><span><button class="secondary" data-edit="${x.id}">Editar</button> <button class="danger" data-del="${x.id}">Borrar</button></span></td></tr>`).join('');$('empty').classList.toggle('hidden',a.length>0)}
 function reset(){editing=null;$('form').reset();$('date').value=focusDate;$('pass').value=0;$('fuel').value=0;$('rent').value=90000;$('other').value=0;$('adjust').value=0;$('cashIn').value=0;$('hoursIn').value=0;$('tripsIn').value=0;$('formTitle').textContent='Registrar jornada';$('save').textContent='Guardar jornada';$('cancel').hidden=true;applyPlat();dayRent()}
-$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||String(Date.now()),date:$('date').value,platform:picked(),income:+$('incomeIn').value||0,pass:+$('pass').value||0,fuel:+$('fuel').value||0,rent:+$('rent').value||0,other:+$('other').value||0,adjust:+$('adjust').value||0,cash:+$('cashIn').value||0,hours:+$('hoursIn').value||0,trips:+$('tripsIn').value||0,kmStart:+$('kmStart').value||0,kmEnd:+$('kmEnd').value||0};if(x.kmEnd&&x.kmEnd<x.kmStart)return alert('El kilometraje final no puede ser menor que el inicial.');if(x.platform==='didi')x.didi=Object.fromEntries(DIDI.map(k=>[k,+$('d_'+k).value||0]));let i=data.findIndex(v=>v.id===x.id);if(i<0)data.push(x);else data[i]=x;focusDate=x.date;persist();cloudSet(x);reset();render()};
+$('form').onsubmit=e=>{e.preventDefault();let x={id:editing||String(Date.now()),date:$('date').value,platform:picked(),income:+$('incomeIn').value||0,pass:+$('pass').value||0,fuel:+$('fuel').value||0,rent:+$('rent').value||0,other:+$('other').value||0,adjust:+$('adjust').value||0,cash:+$('cashIn').value||0,hours:+$('hoursIn').value||0,trips:+$('tripsIn').value||0,kmStart:+$('kmStart').value||0,kmEnd:+$('kmEnd').value||0};if(x.kmEnd&&x.kmEnd<x.kmStart)return alert('El kilometraje final no puede ser menor que el inicial.');if(x.platform==='uber')x.uber=Object.fromEntries(UBER.map(k=>[k,+$('u_'+k).value||0]));if(x.platform==='didi')x.didi=Object.fromEntries(DIDI.map(k=>[k,+$('d_'+k).value||0]));let i=data.findIndex(v=>v.id===x.id);if(i<0)data.push(x);else data[i]=x;focusDate=x.date;persist();cloudSet(x);reset();render()};
 $('rows').onclick=e=>{let id=e.target.dataset.edit||e.target.dataset.del;if(!id)return;let x=data.find(v=>v.id===id);if(e.target.dataset.edit){editing=id;$('date').value=x.date;pick(plat(x));loadDidi(x);[['incomeIn','income'],['pass','pass'],['fuel','fuel'],['rent','rent'],['other','other'],['adjust','adjust'],['cashIn','cash'],['hoursIn','hours'],['tripsIn','trips'],['kmStart','kmStart'],['kmEnd','kmEnd']].forEach(([a,b])=>$(a).value=x[b]??0);$('formTitle').textContent='Editar jornada';$('save').textContent='Actualizar jornada';$('cancel').hidden=false;scrollTo({top:0,behavior:'smooth'})}else if(confirm('¿Borrar jornada '+x.date+'?')){data=data.filter(v=>v.id!==id);persist();cloudDel(id);render()}};
 $('cancel').onclick=reset;$('prev').onclick=()=>{let d=dt(start());d.setDate(d.getDate()-7);focusDate=iso(d);render()};$('next').onclick=()=>{let d=dt(start());d.setDate(d.getDate()+7);focusDate=iso(d);render()};$('date').onchange=()=>{focusDate=$('date').value;dayRent();render()};$('dieselPrice').oninput=()=>{persist();cloudPrice();render()};
 function dl(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
@@ -197,7 +210,8 @@ function parseUber(t){
   const tax=Math.max(0,gastos-sub), h=t.match(/(\d{1,2})\s*h\s*(\d{1,2}|[lI])\s*m/i);
   const trips=t.match(/Viajes[^\n]*\n+[^\n]*?\d\s*m\s+(\d{1,3})/i);
   const w=t.match(/(\d{1,2})\s*(ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic)[a-z.]*\s*[-–—]\s*\d{1,2}/i);
-  return {income, pass:sub+Math.max(0,tax-ajuste), adjust:Math.max(0,ajuste-tax), peaje,
+  const sec=l=>r(l+'[^\\n]*\\n+[^\\n]*?')||0;
+  return {parts:{tarifa:sec('Tarifa\\s+neta'),incentivos:sec('Incentivos'),extra:sec('Extra\\s*\\('),otras:sec('Otras\\s+ganancias')},income, pass:sub+Math.max(0,tax-ajuste), adjust:Math.max(0,ajuste-tax), peaje,
     cash:r('Efectivo\\s+recibido[^\\n]*\\n+[^\\n]*?')||0,
     hours:h?Math.round((+h[1]+(+h[2]||1)/60)*100)/100:null, trips:trips?+trips[1]:null,
     week:w?{d:+w[1],m:'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ').indexOf(w[2].slice(0,3).toLowerCase())}:null};
@@ -206,7 +220,7 @@ function parseUber(t){
 function dayIndex(px,width,height){
   const cols=new Array(width).fill(0);
   for(let y=Math.round(width*.45);y<Math.min(height,width*.95);y++)for(let x=0;x<width;x++){
-    const i=(y*width+x)*4;if(px[i]<80&&px[i+1]>80&&px[i+1]<150&&px[i+2]>210)cols[x]++}
+    const i=(y*width+x)*4;if(px[i+2]>200&&px[i+2]-px[i]>100&&px[i+1]>80&&px[i+1]<170)cols[x]++}
   const max=Math.max(...cols);if(max<8)return null;
   const xs=cols.map((v,x)=>v>max*.8?x:-1).filter(x=>x>=0),x=xs[xs.length>>1];
   const d=Math.round((x/width-.124)/.125);return d>=0&&d<7?d:null;
@@ -235,8 +249,10 @@ if(typeof document!=='undefined'){
       const raw=g.getImageData(0,0,c.width,c.height),dark=new ImageData(new Uint8ClampedArray(raw.data),c.width,c.height),p=dark.data;
       let lum=0;for(let i=0;i<p.length;i+=400)lum+=p[i];
       // DiDi usa fondo oscuro: se invierten los colores para leer mejor.
-      if(lum/(p.length/400)<128){for(let i=0;i<p.length;i+=4){p[i]=255-p[i];p[i+1]=255-p[i+1];p[i+2]=255-p[i+2]}g.putImageData(dark,0,0)}
-      const {data:{text}}=await w.recognize(c);await w.terminate();
+      if(lum/(p.length/400)<128){for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=255-Math.round(.299*p[i]+.587*p[i+1]+.114*p[i+2])}g.putImageData(dark,0,0)}
+      // las capturas pequeñas se amplían para que no confunda números (0 con 9)
+      const k=c.width<900?2:1,big=document.createElement('canvas');big.width=c.width*k;big.height=c.height*k;big.getContext('2d').drawImage(c,0,0,big.width,big.height);
+      const {data:{text}}=await w.recognize(big);await w.terminate();
       if(/DiDi|Tus\s+ganancias|Tarifa\s+de\s+la\s+renta/i.test(text)){
         const q=parseDidi(text);
         if(q.range)return say('Esa captura es semanal o mensual. En DiDi usa la pestaña "Diario".');
@@ -251,11 +267,11 @@ if(typeof document!=='undefined'){
       let date=null;
       if(v.week&&di!==null){const n=new Date();let d=new Date(n.getFullYear(),v.week.m,v.week.d+di);if(d>n)d.setFullYear(d.getFullYear()-1);date=iso(d)}
       fill('uber',date||'',{});
-      $('incomeIn').value=v.income;$('pass').value=v.pass;$('adjust').value=v.adjust;$('cashIn').value=v.cash;
+      UBER.forEach(k=>$('u_'+k).value=v.parts[k]);$('incomeIn').value=v.income;$('pass').value=v.pass;$('adjust').value=v.adjust;$('cashIn').value=v.cash;
       if(v.hours!==null)$('hoursIn').value=v.hours;
       if(v.trips!==null)$('tripsIn').value=v.trips;
       if(v.peaje&&!+$('other').value)$('other').value=v.peaje;
-      say('Revisa los valores, completa el diésel y guarda.'+(date?'':' Elige la fecha: no se ve en la captura.')+(v.peaje?' Puse el peaje en "Otros gastos"; bórralo si no lo pagaste tú.':'')+(v.hours===null||v.trips===null?' Faltan horas o viajes.':''));
+      preview();const sum=UBER.reduce((s,k)=>s+v.parts[k],0);say((sum===v.income?'✓ El desglose coincide con el total de Uber. ':'⚠ El desglose no suma el total: compara con la captura. ')+'Revisa, completa el diésel y guarda.'+(date?'':' Elige la fecha: no se ve en la captura.')+(v.peaje?' Puse el peaje en "Otros gastos"; bórralo si no lo pagaste tú.':'')+(v.hours===null||v.trips===null?' Faltan horas o viajes.':''));
     }catch(err){console.error(err);say('No se pudo leer. Revisa tu internet e intenta de nuevo. Detalle: '+(err?.message||err||'no se descargó el lector'))}
     finally{$('save').disabled=false}
   };
