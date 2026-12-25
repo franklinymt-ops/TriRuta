@@ -1,4 +1,4 @@
-const C='uber-control-v10';
+const C='uber-control-v11';
 const F=['./','./index.html','./manifest.json','./firebase-config.js','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k.startsWith('uber-control')&&k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
